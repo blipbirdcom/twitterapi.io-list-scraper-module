@@ -53,6 +53,18 @@ file_handler = FileHandler()
 file_handler.save_category_tweets(category, all_tweets)
 ```
 
+## Command Line Usage
+
+You can also use the provided CLI script to scrape a Twitter list interactively and save the tweets to a JSON file inside a folder named after the list ID.
+
+```bash
+python cli_scrape_list.py
+```
+
+- You will be prompted for your Twitter API key (unless set in the `TWITTER_API_KEY` environment variable).
+- Enter the Twitter list ID or full list URL when prompted.
+- The script will save the tweets as `tweets.json` inside a folder named after the list ID.
+
 ## API Reference
 
 - `ListScraper(api_client=None, max_workers=4)`
