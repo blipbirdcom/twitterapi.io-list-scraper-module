@@ -1,6 +1,6 @@
 # twitter_list_scraper
 
-A modular, pluggable Python package for scraping tweets from Twitter lists using the twitterapi.io API. Designed to be easily integrated into any Python project.
+A modular, pluggable Python package for scraping tweets from Twitter lists via a configurable client. Designed to be easily integrated into any Python project.
 
 ## Features
 - Fetch tweets from any public Twitter list
@@ -22,7 +22,13 @@ Or copy the `twitter_list_scraper/` directory into your project.
 
 You can configure the package via constructor arguments or environment variables:
 
-- `TWITTER_API_KEY` (required): Your twitterapi.io API key
+TwitterAPI.io has shut down. To read public lists, set `BLIPBIRD_API_KEY` and run
+`python cli_scrape_list.py --blipbird` or pass `TwitterAPIClient(blipbird=True)` to
+`ListScraper(api_client=...)`. The day filter and reply exclusion use search pricing.
+All pages are fetched and returned posts are billed before local filtering.
+Omit the flag to restore the legacy client.
+
+- `TWITTER_API_KEY` (legacy client only): Key for the configured endpoint
 - `TWITTER_API_BASE_URL` (optional): Override the default API base URL
 - `TWITTER_SCRAPER_OUTPUT_DIR` (optional): Output directory for saved files
 - `DAYS_TO_SCRAPE` (optional): Number of days of tweets to fetch
